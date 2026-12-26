@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pp_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textColor="@color/pp_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Disconnected"
+            android:textColor="@color/pp_muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/latencyText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="-- ms"
+            android:textColor="@color/pp_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Host IP & PIN Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/hostInput"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1.5"
+            android:background="@drawable/bg_touchpad"
+            android:hint="192.168.137.1:8765"
+            android:inputType="textUri"
+            android:paddingHorizontal="12dp"
+            android:singleLine="true"
+            android:textColor="@color/pp_text"
+            android:textColorHint="@color/pp_muted"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/pinInput"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="0.9"
+            android:background="@drawable/bg_touchpad"
+            android:hint="6-digit PIN"
+            android:inputType="number"
+            android:maxLength="6"
+            android:paddingHorizontal="10dp"
+            android:singleLine="true"
+            android:textColor="@color/pp_text"
+            android:textColorHint="@color/pp_muted"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/connectBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="@color/pp_accent"
+            android:text="Pair"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Touchpad + Scroll Strip -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/touchpadView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_touchpad">
+
+            <TextView
+                android:id="@+id/padHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:gravity="center"
+                android:padding="14dp"
+                android:text="1-finger move or tap · 2-finger tap right or scroll\nDouble-tap &amp; hold to drag · Volume keys click"
+                android:textColor="@color/pp_muted"
+                android:textSize="11sp" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/scrollStrip"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_touchpad"
+            android:gravity="center"
+            android:rotation="-90"
+            android:text="SCROLL"
+            android:textColor="@color/pp_muted"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Mouse Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/leftBtn"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/pp_surface"
+            android:text="Left Click"
+            android:textAllCaps="false"
+            android:textColor="@color/pp_text" />
+
+        <Button
+            android:id="@+id/rightBtn"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/pp_surface"
+            android:text="Right Click"
+            android:textAllCaps="false"
+            android:textColor="@color/pp_text" />
+    </LinearLayout>
+
+    <!-- Sensitivity -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sensitivity"
+            android:textColor="@color/pp_muted"
+            android:textSize="12sp" />
+
+        <SeekBar
+            android:id="@+id/sensBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="25"
+            android:progress="9" />
+
+        <TextView
+            android:id="@+id/sensText"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="1.4x"
+            android:textColor="@color/pp_text"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Keyboard Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/typeInput"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_touchpad"
+            android:hint="Type text to send..."
+            android:imeOptions="actionSend"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:singleLine="true"
+            android:textColor="@color/pp_text"
+            android:textColorHint="@color/pp_muted"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/sendTextBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="@color/pp_accent"
+            android:text="Send"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/escBtn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/pp_surface"
+            android:text="Esc"
+            android:textAllCaps="false"
+            android:textColor="@color/pp_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/bkspBtn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/pp_surface"
+            android:text="Bksp"
+            android:textAllCaps="false"
+            android:textColor="@color/pp_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/enterBtn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/pp_surface"
+            android:text="Enter"
+            android:textAllCaps="false"
+            android:textColor="@color/pp_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/upBtn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="0.7"
+            android:backgroundTint="@color/pp_surface"
+            android:text="↑"
+            android:textColor="@color/pp_text" />
+
+        <Button
+            android:id="@+id/downBtn"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="0.7"
+            android:backgroundTint="@color/pp_surface"
+            android:text="↓"
+            android:textColor="@color/pp_text" />
+    </LinearLayout>
+</LinearLayout>

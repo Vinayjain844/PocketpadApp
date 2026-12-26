@@ -1,0 +1,10 @@
+<resources>
+    <color name="pp_bg">#0F172A</color>
+    <color name="pp_surface">#1E293B</color>
+    <color name="pp_border">#334155</color>
+    <color name="pp_text">#F1F5F9</color>
+    <color name="pp_muted">#94A3B8</color>
+    <color name="pp_accent">#2563EB</color>
+    <color name="pp_ok">#10B981</color>
+    <color name="pp_err">#EF4444</color>
+</resources>
